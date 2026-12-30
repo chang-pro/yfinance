@@ -11,13 +11,13 @@ async def main():
     # =======================
     async with yf.AsyncWebSocket() as ws:
         await ws.subscribe(["AAPL", "BTC-USD"])
-        await ws.listen()
+        await ws.listen(message_handler)
 
     # =======================
     # Without Context Manager
     # =======================
     ws = yf.AsyncWebSocket()
     await ws.subscribe(["AAPL", "BTC-USD"])
-    await ws.listen()
+    await ws.listen(message_handler)
 
 asyncio.run(main())
